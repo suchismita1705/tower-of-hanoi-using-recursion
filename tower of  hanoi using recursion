@@ -1,0 +1,15 @@
+class Solution:
+    def towerOfHanoi(self, n, fromm, to, aux):
+        
+        if n == 0:
+            return 0
+
+        moves_n_minus_1_to_aux = self.towerOfHanoi(n - 1, fromm, aux, to)
+
+
+        move_largest_disk = 1
+
+
+        moves_n_minus_1_to_to = self.towerOfHanoi(n - 1, aux, to, fromm)
+
+        return moves_n_minus_1_to_aux + move_largest_disk + moves_n_minus_1_to_to
